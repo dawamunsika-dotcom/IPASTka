@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi TKA by Les Teh Dona - IPAS (Sains) SD/MI 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f0f2f5;
+      color: #1f2937;
+    }
+    .cbt-header {
+      background: linear-gradient(135deg, #0b4a91 0%, #1e5bb8 100%);
+    }
+    .cbt-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .q-font-sm { font-size: 0.95rem; line-height: 1.65; }
+    .q-font-md { font-size: 1.05rem; line-height: 1.75; }
+    .q-font-lg { font-size: 1.2rem; line-height: 1.85; }
+    .option-card { transition: all 0.15s ease-in-out; }
+    .option-card:hover { background-color: #eff6ff; border-color: #60a5fa; }
+    .option-selected {
+      background-color: #dbeafe !important;
+      border-color: #1d4ed8 !important;
+      box-shadow: 0 0 0 1px #1d4ed8;
+    }
+    .nav-grid-btn { transition: transform 0.1s ease; }
+    .nav-grid-btn:active { transform: scale(0.95); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 1. LOGIN -->
+  <div id="screen-login" class="min-h-screen flex flex-col">
+    <header class="cbt-header cbt-pattern text-white shadow-md">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-semibold tracking-wider text-blue-100 uppercase">Simulasi TKA by Les Teh Dona</div>
+            <h1 class="text-base sm:text-xl font-bold leading-tight">Simulasi TKA IPAS (Sains) SD/MI/Sederajat 2027</h1>
+          </div>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 bg-white/15 border border-white/25 px-3 py-1.5 rounded-lg text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Server Aktif • CBT v2.6
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center p-4 sm:p-6">
+      <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+          <div class="bg-blue-50 border-b border-blue-100 px-5 py-4">
+            <h2 class="text-sm font-bold text-blue-900 uppercase tracking-wide">Informasi Simulasi</h2>
+          </div>
+          <div class="p-5 space-y-3.5 text-sm text-gray-700 flex-1">
+            <div class="flex justify-between border-b border-gray-100 pb-2">
+              <span class="text-gray-500">Jenjang</span>
+              <span class="font-semibold text-gray-900">SD / MI / Sederajat</span>
+            </div>
+            <div class="flex justify-between border-b border-gray-100 pb-2">
+              <span class="text-gray-500">Mata Pelajaran</span>
+              <span class="font-semibold text-blue-700">IPAS (Sains)</span>
+            </div>
+            <div class="flex justify-between border-b border-gray-100 pb-2">
+              <span class="text-gray-500">Jumlah Soal</span>
+              <span class="font-semibold text-gray-900">35 Butir Soal</span>
+            </div>
+            <div class="flex justify-between border-b border-gray-100 pb-2">
+              <span class="text-gray-500">Alokasi Waktu</span>
+              <span class="font-semibold text-gray-900">75 Menit</span>
+            </div>
+            <div class="pt-1">
+              <p class="text-xs font-semibold text-gray-500 uppercase mb-2">Domain Kisi-Kisi 2027:</p>
+              <ul class="space-y-1.5 text-xs text-gray-600">
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Makhluk Hidup &amp; Lingkungan: 12 soal</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-600"></span> Zat &amp; Perubahannya: 12 soal</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Energi &amp; Perubahannya: 11 soal</li>
+              </ul>
+            </div>
+          </div>
+          <div class="bg-amber-50 border-t border-amber-100 px-5 py-3 text-xs text-amber-800">
+            <strong>Token Ujian Otomatis:</strong> <span class="font-mono font-bold bg-amber-100 px-2 py-0.5 rounded ml-1 tracking-widest">TKAIPAS1</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+          <div class="bg-gray-50 border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+            <h2 class="text-base font-bold text-gray-800">Konfirmasi Data Peserta</h2>
+            <span class="text-xs bg-blue-100 text-blue-800 font-semibold px-2.5 py-1 rounded-full">Verifikasi</span>
+          </div>
+          <form id="login-form" class="p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Nomor Peserta / NISN</label>
+                <input id="input-nisn" type="text" value="0012345679" required class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Nama Peserta</label>
+                <input id="input-nama" type="text" value="Aulia Rahma" required class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl font-medium" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Mata Pelajaran</label>
+                <input type="text" value="IPAS (Sains) - SD/MI" readonly class="w-full px-3.5 py-2.5 text-sm border border-gray-200 bg-gray-100 rounded-xl text-gray-700 font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Token Ujian</label>
+                <input id="input-token" type="text" value="TKAIPAS1" required class="w-full px-3.5 py-2.5 text-sm border border-blue-300 bg-blue-50 rounded-xl font-mono font-bold tracking-widest uppercase text-blue-900" />
+              </div>
+            </div>
+            <div id="login-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 font-medium"></div>
+            <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-3.5 rounded-xl shadow-md transition text-sm tracking-wide">
+              LOGIN &amp; MULAI SIMULASI →
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="text-center py-4 text-xs text-gray-500">
+      Simulasi TKA by Les Teh Dona • IPAS (Sains) SD/MI/Sederajat 2027
+    </footer>
+  </div>
+
+  <!-- 2. EXAM -->
+  <div id="screen-exam" class="hidden min-h-screen flex flex-col bg-[#f0f2f5]">
+    <header class="cbt-header text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-bold truncate">Simulasi TKA by Les Teh Dona • IPAS (Sains)</div>
+          <div id="exam-student-info" class="text-[11px] sm:text-xs text-blue-100 truncate"></div>
+        </div>
+        <button id="btn-info-soal" type="button" class="shrink-0 bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
+          Petunjuk
+        </button>
+      </div>
+      <div class="bg-white text-gray-800 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="bg-blue-700 text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg">
+              SOAL NOMOR <span id="current-q-num">1</span>
+            </div>
+            <div class="hidden md:flex items-center gap-1 border border-gray-200 rounded-lg p-0.5 bg-gray-50">
+              <button type="button" onclick="setFontSize('sm')" id="font-sm" class="px-2 py-1 text-xs font-bold rounded">A-</button>
+              <button type="button" onclick="setFontSize('md')" id="font-md" class="px-2 py-1 text-xs font-bold rounded bg-blue-100 text-blue-800">A</button>
+              <button type="button" onclick="setFontSize('lg')" id="font-lg" class="px-2 py-1 text-xs font-bold rounded">A+</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="bg-gray-100 border border-gray-300 px-3 py-1.5 rounded-lg font-mono font-bold text-sm" id="timer-display">75:00</div>
+            <button id="btn-open-nav" type="button" class="bg-[#0b4a91] hover:bg-blue-900 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-lg">
+              DAFTAR SOAL
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="bg-gray-50 border-b border-gray-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-element-badge" class="bg-blue-100 text-blue-800 font-semibold px-2.5 py-1 rounded-full"></span>
+            <span id="q-subelement-badge" class="bg-gray-200 text-gray-700 font-medium px-2.5 py-1 rounded-full"></span>
+          </div>
+          <span id="q-type-badge" class="bg-amber-100 text-amber-800 font-semibold px-2.5 py-1 rounded-full"></span>
+        </div>
+        <div id="question-body" class="p-4 sm:p-8 q-font-md space-y-6"></div>
+      </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 sticky bottom-0 z-20">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
+        <button id="btn-prev" type="button" class="bg-red-600 hover:bg-red-700 disabled:bg-gray-300 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">SEBELUMNYA</button>
+        <label class="cursor-pointer select-none bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
+          <input id="chk-ragu" type="checkbox" class="w-4 h-4 accent-amber-700" />
+          <span>RAGU-RAGU</span>
+        </label>
+        <button id="btn-next" type="button" class="bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">BERIKUTNYA</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODALS -->
+  <div id="modal-nav" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="cbt-header text-white px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Daftar Soal (1 – 35)</h3>
+          <p id="nav-summary-text" class="text-xs text-blue-100"></p>
+        </div>
+        <button id="btn-close-nav" type="button" class="w-8 h-8 rounded-lg bg-white/15 font-bold">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto">
+        <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-7 gap-2.5"></div>
+      </div>
+      <div class="bg-gray-50 border-t px-5 py-3 flex justify-end">
+        <button id="btn-finish-from-nav" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl">Selesai &amp; Kumpulkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-info" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+      <div class="cbt-header text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-sm">Petunjuk Pengerjaan</h3>
+        <button id="btn-close-info" type="button" class="font-bold">✕</button>
+      </div>
+      <div class="p-5 text-sm text-gray-700 space-y-2">
+        <p>Kerjakan 35 soal IPAS (Sains) SD/MI dalam 75 menit berdasarkan kisi-kisi TKA SD 2027.</p>
+        <p class="text-xs text-gray-600">Tipe soal: Pilihan Ganda, Pilihan Ganda Kompleks (pilih lebih dari satu jawaban benar), dan Benar/Salah.</p>
+      </div>
+      <div class="bg-gray-50 border-t px-5 py-3 text-right">
+        <button id="btn-ok-info" type="button" class="bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-xl">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-confirm" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+      <div class="bg-emerald-700 text-white px-5 py-4 font-bold">Konfirmasi Selesai Ujian</div>
+      <div class="p-5 space-y-4 text-sm text-gray-700">
+        <p>Yakin ingin mengakhiri simulasi dan melihat nilai serta pembahasan?</p>
+        <div id="confirm-stats" class="grid grid-cols-3 gap-2 text-center"></div>
+      </div>
+      <div class="bg-gray-50 border-t px-5 py-3 flex justify-end gap-2">
+        <button id="btn-cancel-finish" type="button" class="bg-gray-200 text-gray-800 text-xs font-bold px-4 py-2 rounded-xl">Kembali</button>
+        <button id="btn-confirm-finish" type="button" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl">Ya, Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. RESULT -->
+  <div id="screen-result" class="hidden min-h-screen flex flex-col bg-[#f0f2f5]">
+    <header class="cbt-header text-white shadow-md">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs text-blue-100 uppercase font-semibold">Simulasi TKA by Les Teh Dona</div>
+          <h1 class="text-lg sm:text-xl font-bold">Laporan Hasil IPAS (Sains) SD/MI 2027</h1>
+        </div>
+        <button id="btn-restart" type="button" class="bg-white text-blue-800 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl">Ulangi Simulasi</button>
+      </div>
+    </header>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border p-6 text-center">
+          <div class="text-xs font-bold text-gray-500 uppercase">Nilai Akhir</div>
+          <div id="res-score" class="text-6xl font-extrabold text-blue-700 my-2">0</div>
+          <div id="res-student" class="text-sm font-semibold text-gray-800"></div>
+          <div id="res-time-used" class="text-xs text-gray-500 mt-1"></div>
+        </div>
+        <div class="bg-white rounded-2xl border p-6 lg:col-span-2 space-y-4">
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+              <div id="res-correct" class="text-2xl font-extrabold text-emerald-700">0</div>
+              <div class="text-xs font-semibold text-emerald-800">Benar</div>
+            </div>
+            <div class="bg-red-50 border border-red-200 rounded-xl p-3">
+              <div id="res-wrong" class="text-2xl font-extrabold text-red-700">0</div>
+              <div class="text-xs font-semibold text-red-800">Salah</div>
+            </div>
+            <div class="bg-gray-100 border rounded-xl p-3">
+              <div id="res-empty" class="text-2xl font-extrabold text-gray-700">0</div>
+              <div class="text-xs font-semibold text-gray-600">Kosong</div>
+            </div>
+          </div>
+          <div id="res-elements" class="space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border overflow-hidden">
+        <div class="bg-gray-50 border-b px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-bold">Pembahasan Lengkap (35 Soal)</h2>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="renderReview('all')" id="flt-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-700 text-white">Semua</button>
+            <button type="button" onclick="renderReview('correct')" id="flt-correct" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-200">Benar</button>
+            <button type="button" onclick="renderReview('wrong')" id="flt-wrong" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-200">Salah / Kosong</button>
+          </div>
+        </div>
+        <div id="review-list" class="divide-y divide-gray-200"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const VISUALS = {
+      rantaiMakanan: `<div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 text-sm text-gray-800">
+        <div class="text-xs font-bold text-emerald-900 uppercase mb-3 text-center">Bagan Rantai Makanan Ekosistem Sawah</div>
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
+          <span class="px-3 py-2 bg-white border border-emerald-300 rounded-lg">Padi</span>
+          <span class="text-emerald-700">→</span>
+          <span class="px-3 py-2 bg-white border border-emerald-300 rounded-lg">Belalang</span>
+          <span class="text-emerald-700">→</span>
+          <span class="px-3 py-2 bg-white border border-emerald-300 rounded-lg">Katak</span>
+          <span class="text-emerald-700">→</span>
+          <span class="px-3 py-2 bg-white border border-emerald-300 rounded-lg">Ular</span>
+          <span class="text-emerald-700">→</span>
+          <span class="px-3 py-2 bg-white border border-emerald-300 rounded-lg">Elang</span>
+          <span class="text-emerald-700">→</span>
+          <span class="px-3 py-2 bg-amber-50 border border-amber-300 rounded-lg">Pengurai</span>
+        </div>
+      </div>`,
+      perubahanWujud: `<div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-sm">
+        <div class="text-xs font-bold text-blue-900 uppercase mb-2 text-center">Tabel Pengamatan Perubahan Wujud</div>
+        <table class="w-full max-w-md mx-auto bg-white border border-gray-300 text-xs sm:text-sm text-center">
+          <thead class="bg-blue-700 text-white">
+            <tr><th class="border p-2">Peristiwa</th><th class="border p-2">Wujud Awal → Akhir</th><th class="border p-2">Kalor</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="border p-2 font-semibold">P</td><td class="border p-2">Padat → Cair</td><td class="border p-2">Menyerap kalor</td></tr>
+            <tr><td class="border p-2 font-semibold">Q</td><td class="border p-2">Cair → Gas</td><td class="border p-2">Menyerap kalor</td></tr>
+            <tr><td class="border p-2 font-semibold">R</td><td class="border p-2">Gas → Cair</td><td class="border p-2">Melepas kalor</td></tr>
+            <tr><td class="border p-2 font-semibold">S</td><td class="border p-2">Padat → Gas</td><td class="border p-2">Menyerap kalor</td></tr>
+          </tbody>
+        </table>
+      </div>`,
+      tabelEnergi: `<div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-sm">
+        <div class="text-xs font-bold text-amber-900 uppercase mb-2 text-center">Tabel Contoh Perubahan Energi Alat Rumah Tangga</div>
+        <table class="w-full max-w-md mx-auto bg-white border border-gray-300 text-xs sm:text-sm">
+          <thead class="bg-amber-600 text-white">
+            <tr><th class="border p-2 text-center">No</th><th class="border p-2">Nama Alat</th><th class="border p-2">Perubahan Energi Utama</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="border p-2 text-center font-semibold">1</td><td class="border p-2">Setrika listrik</td><td class="border p-2">Listrik → Panas</td></tr>
+            <tr><td class="border p-2 text-center font-semibold">2</td><td class="border p-2">Kipas angin</td><td class="border p-2">Listrik → Gerak</td></tr>
+            <tr><td class="border p-2 text-center font-semibold">3</td><td class="border p-2">Panel surya</td><td class="border p-2">Cahaya → Listrik</td></tr>
+            <tr><td class="border p-2 text-center font-semibold">4</td><td class="border p-2">Bel listrik</td><td class="border p-2">Listrik → Bunyi</td></tr>
+          </tbody>
+        </table>
+      </div>`
+    };
+
+    const QUESTIONS = [
+      // === 1. MAKHLUK HIDUP DAN LINGKUNGAN (12 SOAL) ===
+      { id: 1, element: 'Makhluk Hidup & Lingkungan', sub: 'Ciri-ciri Makhluk Hidup', type: 'mc', stem: 'Tanaman putri malu akan mengatupkan daunnya ketika disentuh. Peristiwa tersebut menunjukkan salah satu ciri makhluk hidup, yaitu ....', options: ['bernapas', 'tumbuh dan berkembang', 'peka terhadap rangsangan (iritabilitas)', 'berkembang biak'], answer: 2, explanation: 'Mengatupnya daun putri malu saat disentuh adalah respons terhadap rangsangan (iritabilitas).' },
+      { id: 2, element: 'Makhluk Hidup & Lingkungan', sub: 'Kebutuhan Makhluk Hidup', type: 'ms', stem: 'Pilihlah <strong>semua</strong> kebutuhan utama tumbuhan hijau agar dapat melakukan proses fotosintesis dengan baik!', options: ['Cahaya matahari', 'Air dari dalam tanah', 'Karbon dioksida dari udara', 'Gas oksigen dalam jumlah besar'], answer: [0, 1, 2], explanation: 'Fotosintesis membutuhkan cahaya matahari, air (H₂O), karbon dioksida (CO₂), dan klorofil. Oksigen justru hasil dari fotosintesis.' },
+      { id: 3, element: 'Makhluk Hidup & Lingkungan', sub: 'Hubungan Antar Makhluk Hidup', type: 'mc', passage: VISUALS.rantaiMakanan, stem: 'Berdasarkan bagan rantai makanan di sawah tersebut, peran <strong>katak</strong> adalah sebagai ....', options: ['produsen', 'konsumen tingkat I', 'konsumen tingkat II', 'pengurai'], answer: 2, explanation: 'Padi (produsen) → Belalang (konsumen I) → Katak (konsumen II) → Ular (konsumen III) → Elang (konsumen IV).' },
+      { id: 4, element: 'Makhluk Hidup & Lingkungan', sub: 'Ekosistem & Rantai Makanan', type: 'mc', passage: VISUALS.rantaiMakanan, stem: 'Jika populasi <strong>ular</strong> di sawah tersebut berkurang drastis karena perburuan liar, dampak langsung yang paling mungkin terjadi adalah ....', options: ['populasi katak meningkat, sedangkan populasi elang menurun', 'populasi katak menurun, sedangkan populasi elang meningkat', 'populasi padi langsung meningkat pesat', 'populasi belalang meningkat drastis'], answer: 0, explanation: 'Ular adalah pemangsa katak dan makanan elang. Jika ular berkurang, katak tidak terkendali (meningkat) dan elang kekurangan makanan (menurun).' },
+      { id: 5, element: 'Makhluk Hidup & Lingkungan', sub: 'Simbiosis', type: 'mc', stem: 'Hubungan antara <strong>ikan remora dan ikan hiu</strong> merupakan contoh simbiosis ....', options: ['mutualisme karena keduanya saling menguntungkan', 'komensalisme karena remora diuntungkan dan hiu tidak dirugikan', 'parasitisme karena remora menghisap darah hiu', 'kompetisi karena berebut tempat tinggal'], answer: 1, explanation: 'Ikan remora mendapat sisa makanan dan perlindungan, sementara ikan hiu tidak merasa dirugikan maupun diuntungkan (komensalisme).' },
+      { id: 6, element: 'Makhluk Hidup & Lingkungan', sub: 'Simbiosis', type: 'tf', stem: 'Tentukan Benar atau Salah mengenai hubungan antar makhluk hidup berikut:', statements: [{ text: 'Tali puteri yang menempel pada tanaman teh termasuk simbiosis parasitisme.', correct: true }, { text: 'Kupu-kupu yang menghisap nektar bunga membantu penyerbukan bunga (mutualisme).', correct: true }, { text: 'Anggrek yang menempel pada batang pohon mangga merugikan pohon mangga.', correct: false }], explanation: 'Anggrek hanya menumpang tempat hidup tanpa mengambil nutrisi pohon mangga (komensalisme), jadi pernyataan ke-3 Salah.' },
+      { id: 7, element: 'Makhluk Hidup & Lingkungan', sub: 'Adaptasi & Ciri Khusus', type: 'mc', stem: 'Kaktus memiliki daun berbentuk duri dan batang tebal yang berlapis lilin. Bentuk adaptasi tersebut bertujuan untuk ....', options: ['mempercepat penguapan air di siang hari', 'mengurangi penguapan air dan menyimpan cadangan air', 'menarik perhatian serangga penyerbuk', 'melindungi diri dari banjir'], answer: 1, explanation: 'Daun berbentuk duri memperkecil luas penguapan, sedangkan batang tebal menyimpan air di lingkungan gurun yang kering.' },
+      { id: 8, element: 'Makhluk Hidup & Lingkungan', sub: 'Upaya Menjaga Lingkungan', type: 'mc', stem: 'Kegiatan manusia yang dapat mencegah terjadinya <strong>abrasi pantai</strong> adalah ....', options: ['menambang pasir laut secara besar-besaran', 'menanam pohon bakau (mangrove) di tepi pantai', 'membangun tambak udang di seluruh pesisir', 'membuang limbah rumah tangga ke muara sungai'], answer: 1, explanation: 'Akar pohon mangrove mampu menahan hempasan ombak sehingga mencegah pengikisan daratan (abrasi).' },
+      { id: 9, element: 'Makhluk Hidup & Lingkungan', sub: 'Upaya Menjaga Lingkungan', type: 'ms', stem: 'Pilihlah tindakan nyata yang termasuk upaya <strong>menjaga keseimbangan lingkungan</strong>!', options: ['Melakukan reboisasi pada lahan hutan yang gundul', 'Menerapkan sistem tebang pilih tanam pada hutan produksi', 'Menggunakan bom ikan agar hasil tangkapan cepat banyak', 'Mengolah sampah organik menjadi pupuk kompos'], answer: [0, 1, 3], explanation: 'Penggunaan bom ikan merusak terumbu karang dan ekosistem laut.' },
+      { id: 10, element: 'Makhluk Hidup & Lingkungan', sub: 'Ekosistem', type: 'mc', stem: 'Kumpulan komponen <strong>abiotik</strong> (tak hidup) yang memengaruhi kehidupan di ekosistem kolam adalah ....', options: ['ikan, teratai, dan katak', 'air, cahaya matahari, suhu, dan batu', 'lumut, eceng gondok, dan capung', 'bakteri pengurai, siput, dan air'], answer: 1, explanation: 'Komponen abiotik adalah benda tak hidup seperti air, udara, cahaya matahari, suhu, tanah, dan batu.' },
+      { id: 11, element: 'Makhluk Hidup & Lingkungan', sub: 'Ciri-ciri Makhluk Hidup', type: 'mc', stem: 'Hewan berikut yang berkembang biak dengan cara <strong>ovipar (bertelur)</strong> dan mengalami <strong>metamorfosis sempurna</strong> adalah ....', options: ['belalang', 'kupu-kupu', 'kucing', 'ikan paus'], answer: 1, explanation: 'Kupu-kupu bertelur dan melewati tahap telur → larva (ulat) → pupa (kepompong) → dewasa (imago).' },
+      { id: 12, element: 'Makhluk Hidup & Lingkungan', sub: 'Upaya Menjaga Lingkungan', type: 'tf', stem: 'Tentukan Benar atau Salah mengenai pelestarian makhluk hidup langka:', statements: [{ text: 'Cagar alam dibuat untuk melindungi tumbuhan dan hewan di habitat aslinya.', correct: true }, { text: 'Kebun binatang dan kebun raya termasuk pelestarian ex-situ (di luar habitat asli).', correct: true }, { text: 'Perburuan liar dapat meningkatkan keanekaragaman hayati.', correct: false }], explanation: 'Perburuan liar justru mengancam kepunahan spesies dan menurunkan keanekaragaman hayati.' },
+
+      // === 2. ZAT DAN PERUBAHANNYA (12 SOAL) ===
+      { id: 13, element: 'Zat & Perubahannya', sub: 'Sifat Benda & Kegunaannya', type: 'mc', stem: 'Pegangan panci dan wajan biasanya dilapisi bahan plastik keras atau kayu, sedangkan bagian badannya terbuat dari aluminium. Alasan pemilihan bahan tersebut adalah ....', options: ['plastik adalah konduktor panas, aluminium isolator panas', 'plastik adalah isolator panas agar tidak panas saat dipegang, aluminium konduktor panas', 'plastik lebih berat daripada aluminium', 'aluminium mudah meleleh di atas kompor'], answer: 1, explanation: 'Aluminium menghantarkan panas dengan baik (konduktor), sedangkan plastik/kayu menghambat panas (isolator).' },
+      { id: 14, element: 'Zat & Perubahannya', sub: 'Sifat Benda & Kegunaannya', type: 'mc', stem: 'Kaca dipilih sebagai bahan pembuat jendela rumah karena memiliki sifat utama ....', options: ['lentur dan menyerap air', 'tembus pandang (transparan) dan kedap air', 'mudah terbakar dan ringan', 'tidak mudah pecah dan lunak'], answer: 1, explanation: 'Sifat transparan memungkinkan cahaya masuk, dan sifat kedap air melindungi bagian dalam rumah dari hujan.' },
+      { id: 15, element: 'Zat & Perubahannya', sub: 'Sifat Wujud Zat', type: 'ms', stem: 'Pilihlah <strong>semua</strong> sifat yang dimiliki oleh <strong>benda cair</strong>!', options: ['Bentuknya berubah mengikuti bentuk wadahnya', 'Volumenya tetap meskipun dipindahkan ke wadah lain', 'Dapat mengalir dari tempat tinggi ke tempat rendah', 'Memiliki bentuk dan volume yang selalu tetap'], answer: [0, 1, 2], explanation: 'Bentuk dan volume yang selalu tetap adalah sifat benda padat.' },
+      { id: 16, element: 'Zat & Perubahannya', sub: 'Perubahan Wujud Benda', type: 'mc', passage: VISUALS.perubahanWujud, stem: 'Berdasarkan tabel pengamatan di atas, huruf yang menunjukkan proses <strong>mengembun</strong> dan <strong>menyublim</strong> secara berturut-turut adalah ....', options: ['P dan Q', 'Q dan R', 'R dan S', 'P dan S'], answer: 2, explanation: 'Mengembun = Gas → Cair (melepas kalor) yaitu R. Menyublim = Padat → Gas (menyerap kalor) yaitu S.' },
+      { id: 17, element: 'Zat & Perubahannya', sub: 'Perubahan Wujud Benda', type: 'mc', stem: 'Bagian luar gelas yang berisi es batu lama-kelamaan tampak basah oleh titik-titik air. Peristiwa tersebut terjadi karena ....', options: ['air es merembes keluar melalui dinding gelas', 'uap air di udara sekitar gelas melepaskan kalor dan mengembun', 'es batu di dalam gelas menyublim menjadi air', 'air di dalam gelas menguap ke luar'], answer: 1, explanation: 'Dinding gelas dingin membuat uap air di udara sekitar mendingin (melepas kalor) lalu berubah menjadi titik air (mengembun).' },
+      { id: 18, element: 'Zat & Perubahannya', sub: 'Perubahan Wujud Benda', type: 'mc', stem: 'Kapur barus (kamper) yang diletakkan di dalam lemari pakaian lama-kelamaan mengecil dan habis sambil mengeluarkan bau wangi. Perubahan wujud yang terjadi adalah ....', options: ['mencair', 'menguap', 'menyublim', 'mengkristal'], answer: 2, explanation: 'Kapur barus berubah dari wujud padat langsung menjadi gas (menyublim).' },
+      { id: 19, element: 'Zat & Perubahannya', sub: 'Perubahan Wujud Benda', type: 'tf', stem: 'Tentukan Benar atau Salah mengenai contoh perubahan wujud berikut:', statements: [{ text: 'Pembuatan es krim dari susu cair adalah contoh peristiwa membeku.', correct: true }, { text: 'Menjemur pakaian basah hingga kering memanfaatkan peristiwa menguap.', correct: true }, { text: 'Terbentuknya bunga es pada dinding freezer adalah peristiwa mencair.', correct: false }], explanation: 'Bunga es berasal dari uap air yang menjadi kristal es padat (mengkristal/deposisi), bukan mencair.' },
+      { id: 20, element: 'Zat & Perubahannya', sub: 'Campuran Sederhana', type: 'mc', stem: 'Campuran antara <strong>air dan pasir</strong> di dalam gelas termasuk campuran ....', options: ['homogen, karena pasir larut sempurna dalam air', 'heterogen, karena partikel pasir dan air masih dapat dibedakan', 'larutan murni', 'zat tunggal'], answer: 1, explanation: 'Pasir tidak larut dalam air dan akan mengendap di dasar gelas sehingga masih terlihat jelas pemisahnya (heterogen).' },
+      { id: 21, element: 'Zat & Perubahannya', sub: 'Campuran Sederhana', type: 'ms', stem: 'Pilihlah contoh <strong>campuran homogen (larutan)</strong> dalam kehidupan sehari-hari!', options: ['Air dan garam dapur yang diaduk rata', 'Air dan gula pasir yang larut sempurna', 'Air dan minyak goreng dalam botol', 'Air sirup yang tercampur merata'], answer: [0, 1, 3], explanation: 'Minyak dan air tidak dapat bercampur sehingga membentuk campuran heterogen.' },
+      { id: 22, element: 'Zat & Perubahannya', sub: 'Pemisahan Campuran Sederhana', type: 'mc', stem: 'Ibu ingin memisahkan ampas kopi dari seduhan air kopi menggunakan saringan kain atau saringan teh. Metode pemisahan campuran tersebut disebut ....', options: ['penguapan (evaporasi)', 'penyaringan (filtrasi)', 'pengkristalan', 'pencampuran'], answer: 1, explanation: 'Memisahkan padatan tak larut (ampas kopi) dari cairan menggunakan saringan disebut filtrasi (penyaringan).' },
+      { id: 23, element: 'Zat & Perubahannya', sub: 'Sifat Benda & Kegunaannya', type: 'mc', stem: 'Jas hujan dan payung terbuat dari bahan plastik atau parasut karena bahan tersebut bersifat ....', options: ['menyerap air', 'kedap air (tahan air)', 'menghantarkan listrik', 'rapuh'], answer: 1, explanation: 'Bahan kedap air mencegah air hujan menembus pakaian.' },
+      { id: 24, element: 'Zat & Perubahannya', sub: 'Campuran & Perubahan Zat', type: 'mc', stem: 'Perubahan yang menghasilkan <strong>zat baru</strong> dan bersifat tidak dapat kembali ke wujud semula (perubahan kimia) terjadi pada peristiwa ....', options: ['es batu mencair menjadi air', 'kayu dibakar menjadi arang dan abu', 'air mendidih menjadi uap air', 'kertas dilipat menjadi pesawat mainan'], answer: 1, explanation: 'Pembakaran kayu menghasilkan zat baru (arang, abu, asap) yang tidak bisa diubah kembali menjadi kayu.' },
+
+      // === 3. ENERGI DAN PERUBAHANNYA (11 SOAL) ===
+      { id: 25, element: 'Energi & Perubahannya', sub: 'Sumber Energi', type: 'mc', stem: 'Sumber energi berikut yang termasuk <strong>energi alternatif terbarukan</strong> dan ramah lingkungan adalah ....', options: ['batu bara dan minyak bumi', 'matahari, angin, dan air', 'bensin dan solar', 'gas alam dan minyak tanah'], answer: 1, explanation: 'Matahari, angin, dan air tersedia melimpah di alam serta tidak cepat habis (terbarukan).' },
+      { id: 26, element: 'Energi & Perubahannya', sub: 'Perubahan Energi', type: 'mc', passage: VISUALS.tabelEnergi, stem: 'Berdasarkan tabel di atas, alat yang mengubah <strong>energi listrik menjadi energi gerak</strong> dan <strong>energi cahaya menjadi energi listrik</strong> adalah nomor ....', options: ['1 dan 2', '2 dan 3', '3 dan 4', '1 dan 4'], answer: 1, explanation: 'Kipas angin (2): Listrik → Gerak. Panel surya (3): Cahaya → Listrik.' },
+      { id: 27, element: 'Energi & Perubahannya', sub: 'Gaya dan Gerak Benda', type: 'mc', stem: 'Seorang anak mengerem sepedanya saat melaju kencang hingga sepeda berhenti. Pengaruh gaya yang ditunjukkan oleh peristiwa tersebut adalah ....', options: ['gaya mengubah bentuk benda', 'gaya mengubah benda diam menjadi bergerak', 'gaya memperlambat dan menghentikan gerak benda', 'gaya mengubah benda menjadi ringan'], answer: 2, explanation: 'Gaya gesek pada rem memperlambat lalu menghentikan sepeda yang sedang bergerak.' },
+      { id: 28, element: 'Energi & Perubahannya', sub: 'Gaya dan Gerak Benda', type: 'ms', stem: 'Pilihlah peristiwa yang menunjukkan pemanfaatan <strong>gaya gesek yang menguntungkan</strong>!', options: ['Pembuatan alur pada permukaan ban kendaraan agar tidak selip', 'Pemakaian sepatu beralas karet saat bermain di lapangan licin', 'Pemberian oli pada rantai sepeda yang berkarat', 'Kampas rem yang menghentikan laju sepeda motor'], answer: [0, 1, 3], explanation: 'Pemberian oli justru bertujuan <em>memperkecil</em> gaya gesek agar rantai tidak cepat aus dan lebih lancar.' },
+      { id: 29, element: 'Energi & Perubahannya', sub: 'Gaya Magnet & Gravitasi', type: 'mc', stem: 'Dua kutub magnet yang <strong>tidak senama</strong> (utara dan selatan) apabila didekatkan akan ....', options: ['saling tolak-menolak', 'saling tarik-menarik', 'tidak terjadi apa-apa', 'berputar menjauh'], answer: 1, explanation: 'Sifat magnet: kutub senama tolak-menolak, sedangkan kutub berbeda/tidak senama saling tarik-menarik.' },
+      { id: 30, element: 'Energi & Perubahannya', sub: 'Pengaruh Energi Panas', type: 'mc', stem: 'Pemasangan kabel listrik di tepi jalan sengaja dibuat sedikit <strong>kendur (tidak terlalu tegang)</strong>. Tujuannya adalah ....', options: ['agar lebih mudah dilihat pengendara', 'agar tidak putus ketika menyusut pada malam hari yang dingin', 'agar arus listrik mengalir lebih lambat', 'agar menghemat tiang listrik'], answer: 1, explanation: 'Pada suhu dingin malam hari, kabel listrik menyusut (memendek). Jika dipasang terlalu tegang, kabel bisa putus.' },
+      { id: 31, element: 'Energi & Perubahannya', sub: 'Perpindahan Panas (Kalor)', type: 'mc', stem: 'Ketika kita memanaskan air di dalam panci hingga mendidih, terlihat gerakan air naik turun. Perpindahan panas yang terjadi melalui aliran partikel air tersebut dinamakan ....', options: ['konduksi', 'konveksi', 'radiasi', 'isolasi'], answer: 1, explanation: 'Konveksi adalah perpindahan kalor yang disertai perpindahan partikel zat perantaranya (misalnya pada air mendidih dan angin laut/darat).' },
+      { id: 32, element: 'Energi & Perubahannya', sub: 'Pengaruh Energi Cahaya', type: 'mc', stem: 'Pensil yang dimasukkan ke dalam gelas bening berisi air tampak seperti patah atau bengkok. Peristiwa ini membuktikan sifat cahaya, yaitu ....', options: ['cahaya merambat lurus', 'cahaya dapat dipantulkan', 'cahaya dapat dibiaskan', 'cahaya menembus benda gelap'], answer: 2, explanation: 'Cahaya yang melewati dua medium berbeda kerapatan (udara dan air) mengalami pembelokan arah yang disebut pembiasan.' },
+      { id: 33, element: 'Energi & Perubahannya', sub: 'Pengaruh Energi Cahaya', type: 'tf', stem: 'Tentukan Benar atau Salah mengenai sifat cahaya dan bayangan:', statements: [{ text: 'Cermin cembung digunakan sebagai kaca spion karena menghasilkan bayangan lebih luas.', correct: true }, { text: 'Terbentuknya pelangi setelah hujan membuktikan cahaya dapat diuraikan.', correct: true }, { text: 'Cahaya dapat menembus benda gelap seperti tembok bata.', correct: false }], explanation: 'Cahaya hanya menembus benda bening, bukan benda gelap.' },
+      { id: 34, element: 'Energi & Perubahannya', sub: 'Pengaruh Energi Bunyi', type: 'mc', stem: 'Astronot di luar angkasa yang hampa udara tidak dapat saling mendengar suara secara langsung tanpa alat komunikasi radio. Hal ini membuktikan bahwa ....', options: ['bunyi hanya bisa merambat di air', 'bunyi memerlukan zat perantara (medium) untuk merambat', 'bunyi merambat lebih cepat di ruang hampa', 'cahaya menghalangi bunyi'], answer: 1, explanation: 'Bunyi adalah gelombang mekanik yang membutuhkan medium (padat, cair, atau gas) untuk merambat sehingga tidak dapat merambat di ruang hampa.' },
+      { id: 35, element: 'Energi & Perubahannya', sub: 'Pengaruh Energi Bunyi', type: 'mc', stem: 'Dinding gedung bioskop dan studio musik dilapisi bahan lunak seperti busa atau karpet. Tujuannya adalah untuk ....', options: ['memperkuat gema di dalam ruangan', 'meredam bunyi agar tidak terjadi gaung (kerdam)', 'menghemat daya listrik lampu', 'memantulkan cahaya layar'], answer: 1, explanation: 'Bahan lunak menyerap bunyi sehingga mencegah pemantulan bunyi berulang yang mengganggu kejelasan suara (gaung).' }
+    ];
+
+    let currentIndex = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let flagged = new Array(QUESTIONS.length).fill(false);
+    let totalSeconds = 75 * 60;
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+    let studentData = { nama: 'Aulia Rahma', nisn: '0012345679' };
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const token = document.getElementById('input-token').value.trim().toUpperCase();
+      const errEl = document.getElementById('login-error');
+      if (token !== 'TKAIPAS1') {
+        errEl.textContent = 'Token tidak sesuai! Gunakan token: TKAIPAS1';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      studentData = {
+        nama: document.getElementById('input-nama').value.trim() || 'Peserta',
+        nisn: document.getElementById('input-nisn').value.trim() || '0012345679'
+      };
+      startExam();
+    });
+
+    function startExam() {
+      currentIndex = 0;
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      flagged = new Array(QUESTIONS.length).fill(false);
+      remainingSeconds = totalSeconds;
+      document.getElementById('exam-student-info').textContent = `${studentData.nama} • ${studentData.nisn}`;
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-exam').classList.remove('hidden');
+      renderQuestion(0);
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        remainingSeconds = Math.max(0, remainingSeconds - 1);
+        const m = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+        const s = String(remainingSeconds % 60).padStart(2, '0');
+        document.getElementById('timer-display').textContent = `${m}:${s}`;
+        if (remainingSeconds === 0) { clearInterval(timerInterval); finishExam(); }
+      }, 1000);
+    }
+
+    function setFontSize(size) {
+      const body = document.getElementById('question-body');
+      body.classList.remove('q-font-sm', 'q-font-md', 'q-font-lg');
+      body.classList.add(`q-font-${size}`);
+      ['sm', 'md', 'lg'].forEach(s => {
+        const btn = document.getElementById(`font-${s}`);
+        if (s === size) {
+          btn.classList.add('bg-blue-100', 'text-blue-800');
+        } else {
+          btn.classList.remove('bg-blue-100', 'text-blue-800');
+        }
+      });
+    }
+
+    function isAnswered(idx) {
+      const q = QUESTIONS[idx], ans = userAnswers[idx];
+      if (ans === null || ans === undefined) return false;
+      if (q.type === 'mc') return true;
+      if (q.type === 'ms') return Array.isArray(ans) && ans.length > 0;
+      if (q.type === 'tf') return Array.isArray(ans) && ans.length === q.statements.length && ans.every(v => v === true || v === false);
+      return false;
+    }
+
+    function renderQuestion(idx) {
+      currentIndex = idx;
+      const q = QUESTIONS[idx];
+      document.getElementById('current-q-num').textContent = q.id;
+      document.getElementById('q-element-badge').textContent = q.element;
+      document.getElementById('q-subelement-badge').textContent = q.sub;
+      document.getElementById('q-type-badge').textContent = q.type === 'mc' ? 'Pilihan Ganda' : q.type === 'ms' ? 'Pilihan Ganda Kompleks' : 'Benar / Salah';
+      document.getElementById('chk-ragu').checked = flagged[idx];
+
+      let html = '';
+      if (q.passage) html += q.passage;
+      html += `<div class="text-gray-900 font-medium">${q.stem}</div>`;
+
+      if (q.type === 'mc') {
+        const labels = ['A', 'B', 'C', 'D'];
+        html += `<div class="space-y-3">` + q.options.map((opt, i) => {
+          const sel = userAnswers[idx] === i;
+          return `<div onclick="selectMC(${i})" class="option-card cursor-pointer border-2 rounded-xl p-3.5 flex items-center gap-3 ${sel ? 'option-selected' : 'border-gray-200 bg-white'}">
+            <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-sm font-bold shrink-0 ${sel ? 'bg-blue-700 border-blue-700 text-white' : 'border-gray-400'}">${labels[i]}</div>
+            <div>${opt}</div>
+          </div>`;
+        }).join('') + `</div>`;
+      } else if (q.type === 'ms') {
+        const curr = Array.isArray(userAnswers[idx]) ? userAnswers[idx] : [];
+        html += `<p class="text-xs text-blue-700 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 font-medium">Pilih lebih dari satu jawaban benar.</p><div class="space-y-3">` + q.options.map((opt, i) => {
+          const ch = curr.includes(i);
+          return `<div onclick="toggleMS(${i})" class="option-card cursor-pointer border-2 rounded-xl p-3.5 flex items-center gap-3 ${ch ? 'option-selected' : 'border-gray-200 bg-white'}">
+            <div class="w-6 h-6 rounded-md border-2 flex items-center justify-center shrink-0 ${ch ? 'bg-blue-700 border-blue-700 text-white' : 'border-gray-400'}">${ch ? '✓' : ''}</div>
+            <div>${opt}</div>
+          </div>`;
+        }).join('') + `</div>`;
+      } else if (q.type === 'tf') {
+        const curr = Array.isArray(userAnswers[idx]) ? userAnswers[idx] : new Array(q.statements.length).fill(null);
+        html += `<div class="overflow-x-auto"><table class="w-full border border-gray-300 text-sm"><thead class="bg-blue-50"><tr><th class="border p-2.5 text-left">Pernyataan</th><th class="border p-2.5 text-center w-24">Benar</th><th class="border p-2.5 text-center w-24">Salah</th></tr></thead><tbody>` +
+          q.statements.map((st, i) => `<tr><td class="border p-3">${st.text}</td><td class="border p-3 text-center"><input type="radio" name="tf_${idx}_${i}" ${curr[i]===true?'checked':''} onchange="selectTF(${i},true)" class="w-5 h-5 accent-blue-700"/></td><td class="border p-3 text-center"><input type="radio" name="tf_${idx}_${i}" ${curr[i]===false?'checked':''} onchange="selectTF(${i},false)" class="w-5 h-5 accent-blue-700"/></td></tr>`).join('') +
+          `</tbody></table></div>`;
+      }
+
+      document.getElementById('question-body').innerHTML = html;
+      document.getElementById('btn-prev').disabled = idx === 0;
+      const btnNext = document.getElementById('btn-next');
+      btnNext.textContent = idx === QUESTIONS.length - 1 ? 'SELESAI' : 'BERIKUTNYA';
+      btnNext.className = idx === QUESTIONS.length - 1
+        ? 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl'
+        : 'bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl';
+    }
+
+    function selectMC(i) { userAnswers[currentIndex] = i; renderQuestion(currentIndex); }
+    function toggleMS(i) {
+      let arr = Array.isArray(userAnswers[currentIndex]) ? [...userAnswers[currentIndex]] : [];
+      arr = arr.includes(i) ? arr.filter(x => x !== i) : [...arr, i].sort((a,b)=>a-b);
+      userAnswers[currentIndex] = arr;
+      renderQuestion(currentIndex);
+    }
+    function selectTF(stIdx, val) {
+      const q = QUESTIONS[currentIndex];
+      let arr = Array.isArray(userAnswers[currentIndex]) ? [...userAnswers[currentIndex]] : new Array(q.statements.length).fill(null);
+      arr[stIdx] = val;
+      userAnswers[currentIndex] = arr;
+    }
+
+    document.getElementById('btn-prev').onclick = () => { if (currentIndex > 0) renderQuestion(currentIndex - 1); };
+    document.getElementById('btn-next').onclick = () => { if (currentIndex < QUESTIONS.length - 1) renderQuestion(currentIndex + 1); else openConfirm(); };
+    document.getElementById('chk-ragu').onchange = (e) => { flagged[currentIndex] = e.target.checked; };
+
+    function renderNavGrid() {
+      let ansCount = 0, raguCount = 0;
+      const grid = document.getElementById('nav-grid');
+      grid.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const a = isAnswered(idx), r = flagged[idx];
+        if (a) ansCount++; if (r) raguCount++;
+        const cls = r ? 'bg-amber-400 text-gray-900 border-amber-500' : a ? 'bg-[#1e5bb8] text-white border-[#0b4a91]' : 'bg-white border-gray-300';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `nav-grid-btn h-11 rounded-xl border-2 font-bold text-sm ${cls} ${idx===currentIndex?'ring-2 ring-red-600':''}`;
+        btn.textContent = q.id;
+        btn.onclick = () => { document.getElementById('modal-nav').classList.add('hidden'); renderQuestion(idx); };
+        grid.appendChild(btn);
+      });
+      document.getElementById('nav-summary-text').textContent = `Terjawab: ${ansCount} | Ragu-ragu: ${raguCount} | Kosong: ${QUESTIONS.length - ansCount}`;
+    }
+
+    document.getElementById('btn-open-nav').onclick = () => { renderNavGrid(); document.getElementById('modal-nav').classList.remove('hidden'); };
+    document.getElementById('btn-close-nav').onclick = () => document.getElementById('modal-nav').classList.add('hidden');
+    document.getElementById('btn-finish-from-nav').onclick = () => { document.getElementById('modal-nav').classList.add('hidden'); openConfirm(); };
+    document.getElementById('btn-info-soal').onclick = () => document.getElementById('modal-info').classList.remove('hidden');
+    document.getElementById('btn-close-info').onclick = () => document.getElementById('modal-info').classList.add('hidden');
+    document.getElementById('btn-ok-info').onclick = () => document.getElementById('modal-info').classList.add('hidden');
+
+    function openConfirm() {
+      let ansCount = 0, raguCount = 0;
+      QUESTIONS.forEach((_, i) => { if (isAnswered(i)) ansCount++; if (flagged[i]) raguCount++; });
+      document.getElementById('confirm-stats').innerHTML = `
+        <div class="bg-blue-50 rounded-xl p-2"><div class="font-bold text-blue-800">${ansCount}</div><div class="text-xs">Dijawab</div></div>
+        <div class="bg-amber-50 rounded-xl p-2"><div class="font-bold text-amber-800">${raguCount}</div><div class="text-xs">Ragu</div></div>
+        <div class="bg-gray-100 rounded-xl p-2"><div class="font-bold">${QUESTIONS.length-ansCount}</div><div class="text-xs">Kosong</div></div>`;
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+    document.getElementById('btn-cancel-finish').onclick = () => document.getElementById('modal-confirm').classList.add('hidden');
+    document.getElementById('btn-confirm-finish').onclick = () => { document.getElementById('modal-confirm').classList.add('hidden'); finishExam(); };
+
+    function isQuestionCorrect(idx) {
+      const q = QUESTIONS[idx], ans = userAnswers[idx];
+      if (!isAnswered(idx)) return false;
+      if (q.type === 'mc') return ans === q.answer;
+      if (q.type === 'ms') return JSON.stringify([...ans].sort()) === JSON.stringify([...q.answer].sort());
+      if (q.type === 'tf') return q.statements.every((st, i) => ans[i] === st.correct);
+      return false;
+    }
+
+    function finishExam() {
+      clearInterval(timerInterval);
+      const used = totalSeconds - remainingSeconds;
+      let correct = 0, wrong = 0, empty = 0;
+      const stats = {};
+      QUESTIONS.forEach((q, i) => {
+        stats[q.element] = stats[q.element] || { c: 0, t: 0 };
+        stats[q.element].t++;
+        if (!isAnswered(i)) empty++;
+        else if (isQuestionCorrect(i)) { correct++; stats[q.element].c++; }
+        else wrong++;
+      });
+      document.getElementById('res-score').textContent = Math.round((correct / QUESTIONS.length) * 100);
+      document.getElementById('res-student').textContent = `${studentData.nama} (${studentData.nisn})`;
+      document.getElementById('res-time-used').textContent = `Waktu digunakan: ${Math.floor(used/60)} menit ${used%60} detik`;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-empty').textContent = empty;
+      document.getElementById('res-elements').innerHTML = Object.entries(stats).map(([k, v]) => {
+        const pct = Math.round((v.c / v.t) * 100);
+        return `<div><div class="flex justify-between font-semibold mb-1"><span>${k}</span><span>${v.c}/${v.t} (${pct}%)</span></div><div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-blue-600" style="width:${pct}%"></div></div></div>`;
+      }).join('');
+      document.getElementById('screen-exam').classList.add('hidden');
+      document.getElementById('screen-result').classList.remove('hidden');
+      renderReview('all');
+    }
+
+    function renderReview(filter) {
+      ['all', 'correct', 'wrong'].forEach(f => {
+        const btn = document.getElementById(`flt-${f}`);
+        if (f === filter) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-700 text-white';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-200 text-gray-700';
+        }
+      });
+      const list = document.getElementById('review-list');
+      list.innerHTML = QUESTIONS.map((q, i) => {
+        const ok = isQuestionCorrect(i), ans = isAnswered(i);
+        if (filter === 'correct' && !ok) return '';
+        if (filter === 'wrong' && ok) return '';
+        return `<div class="p-4 sm:p-6 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="bg-blue-700 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Soal ${q.id} • ${q.element}</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${ok?'bg-emerald-100 text-emerald-800':ans?'bg-red-100 text-red-800':'bg-gray-200'}">${ok?'Benar':ans?'Salah':'Kosong'}</span>
+          </div>
+          <div class="text-sm font-medium">${q.stem}</div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs sm:text-sm"><strong>Pembahasan:</strong> ${q.explanation}</div>
+        </div>`;
+      }).join('') || '<div class="p-8 text-center text-sm text-gray-500">Tidak ada soal pada filter ini.</div>';
+    }
+
+    document.getElementById('btn-restart').onclick = () => {
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+    };
+  </script>
+</body>
+</html>
